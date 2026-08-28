@@ -29,6 +29,12 @@
   color: #bfdbfe;
 }
 
+.waiting {
+  background-color: rgba($color-warning, 0.16);
+  border-color: rgba($color-warning, 0.42);
+  color: #fde68a;
+}
+
 .done {
   background-color: rgba(#166534, 0.4);
   border-color: rgba(#22c55e, 0.35);

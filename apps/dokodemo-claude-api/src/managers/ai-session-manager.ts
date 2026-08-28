@@ -1104,6 +1104,12 @@ export class AISessionManager extends EventEmitter {
     return instance ? { ...instance } : undefined;
   }
 
+  getAllInstances(): AiInstance[] {
+    return Array.from(this.instances.values())
+      .sort((a, b) => a.order - b.order)
+      .map((i) => ({ ...i }));
+  }
+
   getInstancesByRepo(repositoryPath: string): AiInstance[] {
     return Array.from(this.instances.values())
       .filter((i) => i.repositoryPath === repositoryPath)

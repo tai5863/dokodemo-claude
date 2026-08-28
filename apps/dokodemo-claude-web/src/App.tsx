@@ -28,6 +28,7 @@ import {
   useViewRouting,
   useDocumentTitle,
   useAppHotkeys,
+  useGlobalDashboard,
 } from './hooks';
 
 // ビュー
@@ -37,6 +38,7 @@ import {
   CodeBrowserView,
   DashboardView,
   SettingsView,
+  GlobalDashboardView,
 } from './views';
 
 import ProjectSwitcherModal from './components/ProjectSwitcherModal';
@@ -158,6 +160,9 @@ function App() {
     settingsMode,
     openSettings,
     closeSettings,
+    globalDashboardMode,
+    openGlobalDashboard,
+    closeGlobalDashboard,
   } = useViewRouting({
     initialRepo,
     initialViewFromUrl,
@@ -209,6 +214,9 @@ function App() {
   // ビュー別ページタイトル設定
   useDocumentTitle(repository, fileViewer, gitDiff);
 
+  // グローバルダッシュボード（表示中のみ購読）
+  const globalDashboard = useGlobalDashboard(socket, globalDashboardMode);
+
   // リポジトリ一覧（HomeView / RepositorySwitcher）からのクリック時の切り替え
   const switchRepositoryFromList = useRepositorySwitchFromList(
     socket,
@@ -248,8 +256,15 @@ function App() {
           url.searchParams.set('view', 'files');
           window.open(url.toString(), '_blank');
         },
+        openGlobalDashboard,
       }),
-    [gitGraph, repository.currentRepo, dashboardMode, setDashboardModeAndPersist]
+    [
+      gitGraph,
+      repository.currentRepo,
+      dashboardMode,
+      setDashboardModeAndPersist,
+      openGlobalDashboard,
+    ]
   );
 
   const commandPalette = (
@@ -283,6 +298,26 @@ function App() {
     );
   }
 
+  // グローバルダッシュボード（リポジトリ未選択でも表示できる）
+  if (globalDashboardMode) {
+    return (
+      <>
+      <GlobalDashboardView
+        entries={globalDashboard.entries}
+        isLoaded={globalDashboard.isLoaded}
+        isConnected={isConnected}
+        onRefresh={globalDashboard.refresh}
+        onBack={closeGlobalDashboard}
+        onOpenRepository={(path) => {
+          closeGlobalDashboard();
+          switchRepositoryFromList(path);
+        }}
+      />
+      {overlays}
+      </>
+    );
+  }
+
   // リポジトリが選択されていない場合はホーム画面
   if (!repository.currentRepo) {
     return (
@@ -301,6 +336,7 @@ function App() {
         onPullSelf={repository.pullSelf}
         selfUpdateAvailable={repository.selfUpdateAvailable}
         onOpenSettings={openSettings}
+        onOpenGlobalDashboard={openGlobalDashboard}
         isSwitchingRepo={repository.isSwitchingRepo}
         showStopProcessConfirm={repository.showStopProcessConfirm}
         stoppingProcesses={repository.stoppingProcesses}
@@ -375,6 +411,7 @@ function App() {
           window.open(url.toString(), '_blank');
         }}
         onOpenGraphView={gitGraph.openGraphView}
+        onOpenGlobalDashboard={openGlobalDashboard}
         startingCodeServer={editorLauncher.startingCodeServer}
         isLocalhost={editorLauncher.isLocalhost}
         availableEditors={editorLauncher.availableEditors}
@@ -581,6 +618,8 @@ function App() {
       onOpenDashboard={() => setDashboardModeAndPersist(true)}
       // Git Graph 表示
       onOpenGraphView={gitGraph.openGraphView}
+      // 全体ダッシュボード表示
+      onOpenGlobalDashboard={openGlobalDashboard}
     />
     {overlays}
     </>

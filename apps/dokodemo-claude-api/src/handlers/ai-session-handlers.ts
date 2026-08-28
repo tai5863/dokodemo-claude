@@ -277,6 +277,13 @@ export function registerAiSessionHandlers(ctx: HandlerContext): void {
       (type === 'prompt' || type === 'clear' || type === 'commit')
     ) {
       processManager.setAiExecutionStatus(instanceId, 'running');
+    } else {
+      // 許可/質問への応答は生キー入力で届き、対応する hook イベントが無い。
+      // waiting 中のインスタンスへの入力は「応答した」とみなして running に戻す
+      const current = processManager.getAiExecutionStatus(instanceId);
+      if (current === 'waiting-permission' || current === 'waiting-input') {
+        processManager.setAiExecutionStatus(instanceId, 'running');
+      }
     }
 
     const success = processManager.sendToInstance(instanceId, command);

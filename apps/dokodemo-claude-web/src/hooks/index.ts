@@ -60,6 +60,8 @@ export type { UseCustomAiButtonsReturn } from './useCustomAiButtons';
 
 export { useWorktreeDashboard } from './useWorktreeDashboard';
 export type { UseWorktreeDashboardReturn } from './useWorktreeDashboard';
+export { useGlobalDashboard } from './useGlobalDashboard';
+export type { UseGlobalDashboardReturn } from './useGlobalDashboard';
 
 export { useNpmScripts } from './useNpmScripts';
 export type { UseNpmScriptsReturn } from './useNpmScripts';

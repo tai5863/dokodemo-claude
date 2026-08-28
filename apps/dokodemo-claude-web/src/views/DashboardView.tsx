@@ -63,6 +63,8 @@ interface DashboardViewProps {
   onOpenFileViewer: () => void;
   /** Git Graph（コミットグラフ）全画面ビューを開く */
   onOpenGraphView: () => void;
+  /** 全体ダッシュボード（全リポジトリ横断）を開く */
+  onOpenGlobalDashboard: () => void;
   startingCodeServer: boolean;
   isLocalhost: boolean;
   availableEditors: EditorInfo[];
@@ -185,6 +187,7 @@ export function DashboardView({
   onSwitchRepository,
   onOpenFileViewer,
   onOpenGraphView,
+  onOpenGlobalDashboard,
   startingCodeServer,
   isLocalhost,
   availableEditors,
@@ -471,6 +474,7 @@ export function DashboardView({
         currentRepo={currentRepo}
         onOpenFileViewer={onOpenFileViewer}
         onOpenGraphView={onOpenGraphView}
+        onOpenGlobalDashboard={onOpenGlobalDashboard}
         onOpenSettings={onOpenSettings}
         startingCodeServer={startingCodeServer}
         isLocalhost={isLocalhost}

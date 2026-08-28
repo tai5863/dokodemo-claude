@@ -2,8 +2,14 @@ import type { PermissionMode } from '../utils/app-settings';
 
 // AI プロバイダーの型定義
 export type AiProvider = 'claude' | 'codex';
-export type AiExecutionStatus = 'idle' | 'running' | 'completed';
-export type RepoDisplayAiStatus = 'ready' | 'running' | 'done';
+// waiting-permission: 権限許可待ち / waiting-input: ユーザー応答待ち（質問・計画承認）
+export type AiExecutionStatus =
+  | 'idle'
+  | 'running'
+  | 'waiting-permission'
+  | 'waiting-input'
+  | 'completed';
+export type RepoDisplayAiStatus = 'ready' | 'running' | 'waiting' | 'done';
 
 export type { PermissionMode };
 
@@ -283,6 +289,36 @@ export interface RepoProcessStatus {
   displayProvider: AiProvider;
 }
 
+// グローバルダッシュボード（全リポジトリ横断のリアルタイム状態ビュー）
+export interface GlobalDashboardInstance {
+  instanceId: string;
+  provider: AiProvider;
+  isPrimary: boolean;
+  displayName?: string;
+  status: AiExecutionStatus;
+}
+
+export interface GlobalDashboardGitInfo {
+  branch: string;
+  upstream: string | null;
+  ahead: number;
+  behind: number;
+  changedFiles: number;
+  additions: number;
+  deletions: number;
+}
+
+// AI インスタンスが存在する（＝アクティブな）リポジトリ / worktree の 1 カード分
+export interface GlobalDashboardEntry {
+  rid: string;
+  repositoryPath: string;
+  name: string; // 表示名（worktree は「親リポジトリ名 / ブランチ」）
+  isWorktree: boolean;
+  instances: GlobalDashboardInstance[];
+  promptQueuePending: number;
+  git: GlobalDashboardGitInfo | null; // git 情報の取得に失敗した場合は null
+}
+
 // ファイルビュワー関連の型定義
 export interface FileTreeEntry {
   name: string;
@@ -392,6 +428,10 @@ export interface ServerToClientEvents {
   // repos はサーバー側で「最近開いた順」にソート済みで送信される
   'repos-list': (data: { repos: GitRepository[] }) => void;
   'repos-process-status': (data: { statuses: RepoProcessStatus[] }) => void;
+  // グローバルダッシュボード: アクティブなセッションを持つ全リポジトリの状態スナップショット
+  'global-dashboard-snapshot': (data: {
+    entries: GlobalDashboardEntry[];
+  }) => void;
   // パス存在確認の結果（worktree 復元前に削除済みでないかを判定するため）
   // exists=false かつ path が worktree っぽい場合、親リポジトリの導出結果を
   // 同時に返す（クライアントは round trip 1 回でフォールバック先を決められる）
@@ -849,6 +889,8 @@ export interface ClientToServerEvents {
   'create-repo': (data: { name: string }) => void;
   'stop-repo-processes': (data: { rid: string }) => void;
   'get-repos-process-status': () => void;
+  // グローバルダッシュボードのスナップショット要求
+  'get-global-dashboard': () => void;
   'delete-repo': (data: { path: string; name: string }) => void;
   'switch-repo': (data: {
     path: string;

@@ -13,7 +13,9 @@ import { cleanChildEnv } from '../utils/clean-env.js';
  * git diff --name-status と git diff --numstat を組み合わせて使用
  * また git status --porcelain でuntrackedファイルも取得
  */
-async function getGitDiffSummary(repoPath: string): Promise<GitDiffSummary> {
+export async function getGitDiffSummary(
+  repoPath: string
+): Promise<GitDiffSummary> {
   // git diff --name-status でファイル状態を取得
   const nameStatus = await runGitCommand(repoPath, ['diff', '--name-status']);
   // git diff --numstat で追加・削除行数を取得

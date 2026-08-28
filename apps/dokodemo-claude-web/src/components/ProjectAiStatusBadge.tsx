@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { Check, Loader } from 'lucide-react';
+import { Check, Loader, CircleAlert } from 'lucide-react';
 import type { AiProvider, RepoDisplayAiStatus } from '../types';
 import { getProviderShortName } from '../utils/ai-provider-info';
 import s from './ProjectAiStatusBadge.module.scss';
@@ -13,6 +13,7 @@ interface ProjectAiStatusBadgeProps {
 const STATUS_LABELS: Record<RepoDisplayAiStatus, string> = {
   ready: '待機中',
   running: '実行中',
+  waiting: '応答待ち',
   done: '完了',
 };
 
@@ -36,10 +37,18 @@ export default function ProjectAiStatusBadge({
       title={title}
       role="img"
       aria-label={title}
-      className={`${s.badge} ${displayAiStatus === 'running' ? s.running : s.done}`}
+      className={`${s.badge} ${
+        displayAiStatus === 'running'
+          ? s.running
+          : displayAiStatus === 'waiting'
+            ? s.waiting
+            : s.done
+      }`}
     >
       {displayAiStatus === 'running' ? (
         <Loader size={12} className={s.spinIcon} aria-hidden />
+      ) : displayAiStatus === 'waiting' ? (
+        <CircleAlert size={12} aria-hidden />
       ) : (
         <Check size={12} aria-hidden />
       )}

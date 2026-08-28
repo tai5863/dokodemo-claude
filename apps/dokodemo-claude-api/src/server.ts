@@ -28,6 +28,7 @@ import type { Server as HttpsServer } from 'https';
 import type {
   AiProvider,
   AiOutputLine,
+  AiExecutionStatus,
   GitRepository,
   ServerToClientEvents,
   ClientToServerEvents,
@@ -558,9 +559,16 @@ async function handleAiHookEvent(
     }
 
     if (instance) {
+      const statusByEvent: Record<string, AiExecutionStatus> = {
+        Stop: 'completed',
+        UserPromptSubmit: 'running',
+        PermissionRequest: 'waiting-permission',
+        AskUserQuestion: 'waiting-input',
+        PlanApprovalWaiting: 'waiting-input',
+      };
       processManager.setAiExecutionStatus(
         instance.instanceId,
-        event === 'Stop' ? 'completed' : 'running'
+        statusByEvent[event] ?? 'running'
       );
     }
 

@@ -308,6 +308,8 @@ interface ProjectViewProps {
 
   // Git Graph 表示
   onOpenGraphView: () => void;
+  // 全体ダッシュボード表示
+  onOpenGlobalDashboard: () => void;
 }
 
 export function ProjectView({
@@ -461,6 +463,7 @@ export function ProjectView({
   onSwitchRepository,
   onOpenDashboard,
   onOpenGraphView,
+  onOpenGlobalDashboard,
 }: ProjectViewProps) {
   // Refs
   const textInputRef = useRef<TextInputRef>(null);
@@ -589,6 +592,7 @@ export function ProjectView({
         currentRepo={currentRepo}
         onOpenFileViewer={onOpenFileViewer}
         onOpenGraphView={onOpenGraphView}
+        onOpenGlobalDashboard={onOpenGlobalDashboard}
         onOpenSettings={onOpenSettings}
         startingCodeServer={startingCodeServer}
         isLocalhost={isLocalhost}

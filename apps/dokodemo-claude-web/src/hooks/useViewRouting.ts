@@ -24,6 +24,9 @@ export interface UseViewRoutingReturn {
   settingsMode: boolean;
   openSettings: () => void;
   closeSettings: () => void;
+  globalDashboardMode: boolean;
+  openGlobalDashboard: () => void;
+  closeGlobalDashboard: () => void;
 }
 
 /**
@@ -57,6 +60,12 @@ export function useViewRouting(
     () => initialViewFromUrl === 'settings'
   );
 
+  // グローバルダッシュボード（全リポジトリ横断）の表示状態
+  // リポジトリ非依存の独立ビューのため永続化はしない
+  const [globalDashboardMode, setGlobalDashboardMode] = useState<boolean>(
+    () => initialViewFromUrl === 'global'
+  );
+
   // currentRepoの参照
   const currentRepoRef = useRef(repository.currentRepo);
   useEffect(() => {
@@ -84,6 +93,14 @@ export function useViewRouting(
 
       // settings 以外へ遷移する場合は設定ページを閉じる
       setSettingsMode(false);
+
+      if (viewFromUrl === 'global') {
+        setGlobalDashboardMode(true);
+        return;
+      }
+
+      // global 以外へ遷移する場合はグローバルダッシュボードを閉じる
+      setGlobalDashboardMode(false);
 
       if (viewFromUrl === 'graph') {
         setDashboardMode(false);
@@ -175,11 +192,35 @@ export function useViewRouting(
     window.history.pushState({}, '', url.toString());
   }, [dashboardMode]);
 
+  // グローバルダッシュボードを開く（URL に ?view=global を積む）
+  const openGlobalDashboard = useCallback(() => {
+    setGlobalDashboardMode(true);
+    const url = new URL(window.location.href);
+    url.searchParams.set('view', 'global');
+    window.history.pushState({}, '', url.toString());
+  }, []);
+
+  // グローバルダッシュボードを閉じて元のビューへ戻る
+  // （worktree ダッシュボード表示中だった場合は ?view=dashboard を復元する）
+  const closeGlobalDashboard = useCallback(() => {
+    setGlobalDashboardMode(false);
+    const url = new URL(window.location.href);
+    if (dashboardMode) {
+      url.searchParams.set('view', 'dashboard');
+    } else if (url.searchParams.get('view') === 'global') {
+      url.searchParams.delete('view');
+    }
+    window.history.pushState({}, '', url.toString());
+  }, [dashboardMode]);
+
   return {
     dashboardMode,
     setDashboardModeAndPersist,
     settingsMode,
     openSettings,
     closeSettings,
+    globalDashboardMode,
+    openGlobalDashboard,
+    closeGlobalDashboard,
   };
 }

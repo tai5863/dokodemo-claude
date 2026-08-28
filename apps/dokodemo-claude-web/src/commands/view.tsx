@@ -3,14 +3,26 @@ import {
   Files,
   LayoutList,
   LayoutDashboard,
+  Radar,
 } from 'lucide-react';
 import type { CommandProvider, CommandPaletteCommand } from './types';
 
 // ビュー遷移コマンド。provider 複数登録の実証も兼ねる。
 export const viewCommands: CommandProvider = (ctx) => {
-  if (!ctx.currentRepo) return [];
+  // 全体ダッシュボードはリポジトリ非依存なので常に出す
+  const globalCmd: CommandPaletteCommand = {
+    id: 'view.global-dashboard',
+    label: 'View: Global Dashboard',
+    description: '全リポジトリ横断のダッシュボードを表示',
+    category: 'View',
+    icon: <Radar size={14} />,
+    run: () => ctx.openGlobalDashboard(),
+  };
+
+  if (!ctx.currentRepo) return [globalCmd];
 
   const cmds: CommandPaletteCommand[] = [
+    globalCmd,
     {
       id: 'view.graph',
       label: 'View: Git Graph',

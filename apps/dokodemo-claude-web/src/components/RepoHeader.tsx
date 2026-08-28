@@ -4,6 +4,7 @@ import {
   ExternalLink,
   FolderOpen,
   GitFork,
+  Radar,
 } from 'lucide-react';
 import type { AiInstance, EditorInfo, EditorType, GitRepository } from '../types';
 import s from './RepoHeader.module.scss';
@@ -22,6 +23,7 @@ interface RepoHeaderProps {
   // ツールボタン
   onOpenFileViewer: () => void;
   onOpenGraphView: () => void;
+  onOpenGlobalDashboard: () => void;
   onOpenSettings: () => void;
   startingCodeServer: boolean;
 
@@ -68,6 +70,7 @@ export function RepoHeader({
   currentRepo,
   onOpenFileViewer,
   onOpenGraphView,
+  onOpenGlobalDashboard,
   onOpenSettings,
   startingCodeServer,
   isLocalhost,
@@ -176,6 +179,15 @@ export function RepoHeader({
                 title="Git Graphを開く"
               >
                 <GitFork size={16} />
+              </button>
+
+              <button
+                onClick={onOpenGlobalDashboard}
+                disabled={!isConnected}
+                className="btn-icon"
+                title="全体ダッシュボードを開く"
+              >
+                <Radar size={16} />
               </button>
 
               {hasEditorButton && primaryEditor && (

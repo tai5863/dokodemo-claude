@@ -203,7 +203,13 @@ export class ProcessManager extends EventEmitter {
           repositoryPath
         );
         if (!primary || primary.provider !== provider) return false;
-        return this.getAiExecutionStatus(primary.instanceId) === 'running';
+        // 許可待ち・入力待ちも作業途中なので busy 扱い（キューの割り込み送信を防ぐ）
+        const status = this.getAiExecutionStatus(primary.instanceId);
+        return (
+          status === 'running' ||
+          status === 'waiting-permission' ||
+          status === 'waiting-input'
+        );
       },
       getPrimaryOutputTail: (repositoryPath: string, provider: AiProvider) => {
         const primary = this.aiSessionManager.getPrimaryInstance(
@@ -651,6 +657,11 @@ export class ProcessManager extends EventEmitter {
     let displayAiStatus: RepoDisplayAiStatus = 'ready';
     if (primaryStatus === 'running') {
       displayAiStatus = 'running';
+    } else if (
+      primaryStatus === 'waiting-permission' ||
+      primaryStatus === 'waiting-input'
+    ) {
+      displayAiStatus = 'waiting';
     } else if (primaryStatus === 'completed') {
       displayAiStatus = 'done';
     }

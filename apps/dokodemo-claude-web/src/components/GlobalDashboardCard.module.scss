@@ -1,0 +1,206 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background-color: $dark-bg-secondary;
+  border: 1px solid $dark-border;
+  border-radius: $radius-md;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover {
+    border-color: $dark-border-focus;
+    background-color: $dark-bg-tertiary;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  background-color: $dark-bg-tertiary;
+  border-bottom: 1px solid $dark-border;
+  min-height: 38px;
+}
+
+.name {
+  flex: 1;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $dark-text-primary;
+  @include truncate;
+}
+
+.worktreeTag {
+  font-size: 0.65rem;
+  padding: 0.05rem 0.3rem;
+  border-radius: $radius-sm;
+  background-color: $dark-bg-hover;
+  color: $dark-text-secondary;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.statusRunning {
+  background-color: rgba($accent-blue, 0.16);
+  border-color: rgba($accent-blue, 0.42);
+  color: #bfdbfe;
+}
+
+.statusWaiting {
+  background-color: rgba($color-warning, 0.18);
+  border-color: rgba($color-warning, 0.5);
+  color: #fde68a;
+}
+
+.statusDone {
+  background-color: rgba(#166534, 0.4);
+  border-color: rgba(#22c55e, 0.35);
+  color: #bbf7d0;
+}
+
+.statusIdle {
+  background-color: $dark-bg-hover;
+  border-color: $dark-border-light;
+  color: $dark-text-secondary;
+}
+
+.spinIcon {
+  animation: card-spin 1s linear infinite;
+}
+
+@keyframes card-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.instances {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.instanceRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: $font-size-xs;
+}
+
+.instanceStatus {
+  display: inline-flex;
+  align-items: center;
+  background: none !important;
+  border: none !important;
+  flex-shrink: 0;
+}
+
+.instanceName {
+  flex: 1;
+  color: $dark-text-primary;
+  @include truncate;
+}
+
+.instanceStatusLabel {
+  color: $dark-text-secondary;
+  flex-shrink: 0;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  border-top: 1px solid $dark-border;
+  font-size: $font-size-xs;
+  color: $dark-text-secondary;
+  min-height: 32px;
+}
+
+.gitItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.branchName {
+  color: $dark-text-primary;
+  font-family: $font-mono;
+  @include truncate;
+  max-width: 14rem;
+}
+
+.ahead {
+  display: inline-flex;
+  align-items: center;
+  color: #86efac;
+  font-weight: 600;
+}
+
+.behind {
+  display: inline-flex;
+  align-items: center;
+  color: #fca5a5;
+  font-weight: 600;
+}
+
+.changedFiles {
+  color: $dark-text-primary;
+  font-weight: 600;
+}
+
+.additions {
+  color: #86efac;
+  font-family: $font-mono;
+}
+
+.deletions {
+  color: #fca5a5;
+  font-family: $font-mono;
+}
+
+.gitUnavailable {
+  color: $dark-text-secondary;
+}
+
+.queueBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  padding: 0.1rem 0.4rem;
+  border-radius: 9999px;
+  background-color: rgba($accent-purple, 0.18);
+  border: 1px solid rgba($accent-purple, 0.45);
+  color: #ddd6fe;
+  font-weight: 600;
+}

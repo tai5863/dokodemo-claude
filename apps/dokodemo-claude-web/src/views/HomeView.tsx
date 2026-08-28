@@ -1,3 +1,4 @@
+import { Radar } from 'lucide-react';
 import type { GitRepository, RepoProcessStatus } from '../types';
 import { repositoryIdMap } from '../utils/repository-id-map';
 
@@ -27,6 +28,9 @@ interface HomeViewProps {
   // 設定ページへの遷移
   onOpenSettings: () => void;
 
+  // 全体ダッシュボードへの遷移
+  onOpenGlobalDashboard: () => void;
+
   // ローディング状態
   isSwitchingRepo: boolean;
 
@@ -53,6 +57,7 @@ export function HomeView({
   onPullSelf,
   selfUpdateAvailable,
   onOpenSettings,
+  onOpenGlobalDashboard,
   isSwitchingRepo,
   showStopProcessConfirm,
   stoppingProcesses,
@@ -108,6 +113,14 @@ export function HomeView({
                 </button>
               </div>
               <div className={s.headerRight}>
+                {/* 全体ダッシュボードボタン */}
+                <button
+                  onClick={onOpenGlobalDashboard}
+                  className={s.iconButton}
+                  title="全体ダッシュボード"
+                >
+                  <Radar className={s.iconSettings} />
+                </button>
                 {/* 設定ボタン */}
                 <button
                   onClick={onOpenSettings}

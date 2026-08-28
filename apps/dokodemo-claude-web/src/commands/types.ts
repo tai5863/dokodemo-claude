@@ -22,6 +22,7 @@ export interface CommandContext {
   dashboardMode: boolean;
   setDashboardMode: (next: boolean) => void;
   openFileViewer: () => void;
+  openGlobalDashboard: () => void;
 }
 
 // コマンド provider。ctx から表示すべきコマンド配列を返す純関数。
