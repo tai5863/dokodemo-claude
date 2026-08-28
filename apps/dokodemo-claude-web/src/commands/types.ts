@@ -21,6 +21,7 @@ export interface CommandContext {
   gitGraph: UseGitGraphReturn;
   dashboardMode: boolean;
   setDashboardMode: (next: boolean) => void;
+  openProjectBoard: () => void;
   openFileViewer: () => void;
   openGlobalDashboard: () => void;
 }

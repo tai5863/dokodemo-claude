@@ -1,0 +1,629 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background-color: $dark-bg-primary;
+  color: $dark-text-primary;
+}
+
+// ===== ヘッダー =====
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid $dark-border;
+  background-color: $dark-bg-secondary;
+  flex-shrink: 0;
+}
+
+.headerIcon {
+  color: $dark-text-secondary;
+}
+
+.headerTitle {
+  margin: 0;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $dark-text-primary;
+}
+
+.headerRight {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: $radius-full;
+}
+
+.statusConnected {
+  background-color: $color-success;
+}
+
+.statusDisconnected {
+  background-color: $color-error;
+}
+
+// ===== 2 カラムレイアウト =====
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+  @include md-up {
+    flex-direction: row;
+  }
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-bottom: 1px solid $dark-border;
+  background-color: $dark-bg-secondary;
+
+  @include md-up {
+    width: 240px;
+    border-bottom: none;
+    border-right: 1px solid $dark-border;
+    min-height: 0;
+  }
+}
+
+.sidebarHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.8rem;
+
+  @include md-up {
+    border-bottom: 1px solid $dark-border;
+  }
+}
+
+.sidebarTitle {
+  flex: 1;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  color: $dark-text-secondary;
+}
+
+.createRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.8rem 0.5rem;
+}
+
+// プロジェクト一覧: SP では横スクロールのチップ列、PC では縦リスト
+.projectList {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.5rem 0.5rem;
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+  @include scrollbar-thin;
+
+  @include md-up {
+    flex: 1;
+    flex-direction: column;
+    padding: 0.4rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
+
+.projectListEmpty {
+  padding: 0.4rem 0.5rem;
+  font-size: $font-size-xs;
+  color: $dark-text-muted;
+  white-space: nowrap;
+}
+
+.projectItem {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  color: $dark-text-secondary;
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: $dark-bg-hover;
+    color: $dark-text-primary;
+  }
+
+  @include md-up {
+    white-space: normal;
+  }
+}
+
+.projectItemActive {
+  background-color: $dark-bg-hover;
+  border-color: $dark-border-light;
+  color: $dark-text-primary;
+  font-weight: 600;
+}
+
+.projectItemName {
+  min-width: 0;
+  @include truncate;
+}
+
+// ===== ボード本体 =====
+
+.board {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  @include scrollbar-thin;
+}
+
+.boardInner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0.8rem;
+
+  @include md-up {
+    padding: 1rem 1.2rem 2rem;
+  }
+}
+
+.boardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nameRow,
+.nameEditRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.projectName {
+  margin: 0;
+  font-size: $font-size-xl;
+  font-weight: 700;
+  color: $dark-text-primary;
+  min-width: 0;
+  @include truncate;
+}
+
+.boardHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.confirmText {
+  font-size: $font-size-xs;
+  color: $color-warning;
+  white-space: nowrap;
+}
+
+// ===== セクション共通 =====
+
+.section {
+  background-color: $dark-bg-secondary;
+  border: 1px solid $dark-border;
+  border-radius: $radius-md;
+  padding: 0.7rem 0.8rem 0.8rem;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $dark-text-primary;
+}
+
+.sectionCount {
+  font-size: 0.7rem;
+  color: $dark-text-muted;
+}
+
+.sectionActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.placeholder {
+  margin: 0;
+  font-size: $font-size-xs;
+  color: $dark-text-muted;
+  line-height: 1.6;
+}
+
+.errorText {
+  margin: 0 0 0.5rem;
+  font-size: $font-size-xs;
+  color: $color-error;
+}
+
+// ===== 入力・ボタン =====
+
+.textInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0.35rem 0.5rem;
+  background-color: $dark-bg-primary;
+  border: 1px solid $dark-border;
+  border-radius: $radius-sm;
+  color: $dark-text-primary;
+  font-size: 0.8rem;
+
+  &::placeholder {
+    color: $dark-text-muted;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $dark-border-focus;
+  }
+}
+
+.textarea {
+  width: 100%;
+  padding: 0.5rem;
+  background-color: $dark-bg-primary;
+  border: 1px solid $dark-border;
+  border-radius: $radius-sm;
+  color: $dark-text-primary;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  resize: vertical;
+  font-family: inherit;
+
+  &::placeholder {
+    color: $dark-text-muted;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $dark-border-focus;
+  }
+}
+
+.smallButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.72rem;
+  background-color: $dark-bg-tertiary;
+  color: $dark-text-secondary;
+  border: 1px solid $dark-border;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all $transition-fast $transition-easing;
+
+  &:hover:not(:disabled) {
+    background-color: $dark-bg-hover;
+    color: $dark-text-primary;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: #2563eb;
+  color: #fff;
+  border: 1px solid #2563eb;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all $transition-fast $transition-easing;
+
+  &:hover:not(:disabled) {
+    background-color: $blue-500;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.dangerButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background-color: rgba(239, 68, 68, 0.15);
+  color: $color-error;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: $radius-sm;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: rgba(239, 68, 68, 0.3);
+  }
+}
+
+.editActions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+// ===== 概要 =====
+
+.overviewBody {
+  font-size: 0.82rem;
+}
+
+.overviewEdit {
+  display: flex;
+  flex-direction: column;
+}
+
+// ===== リソース =====
+
+.resourceList {
+  list-style: none;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.resourceItem {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.2rem;
+  border-radius: $radius-sm;
+
+  &:hover {
+    background-color: $dark-bg-hover;
+  }
+}
+
+.resourceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  flex: 1;
+  color: $color-info;
+  text-decoration: none;
+  font-size: 0.8rem;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.resourceIcon {
+  flex-shrink: 0;
+  color: $dark-text-muted;
+}
+
+.resourceLabel {
+  min-width: 0;
+  @include truncate;
+}
+
+.resourceAddRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+
+  .textInput {
+    flex: 0 1 140px;
+  }
+
+  .urlInput {
+    flex: 1 1 220px;
+  }
+}
+
+// ===== リポジトリ =====
+
+.repoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.5rem;
+}
+
+.repoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.55rem 0.65rem;
+  background-color: $dark-bg-tertiary;
+  border: 1px solid $dark-border;
+  border-radius: $radius-sm;
+  text-align: left;
+  cursor: pointer;
+  color: $dark-text-primary;
+  transition: all $transition-fast $transition-easing;
+
+  &:hover:not(:disabled) {
+    background-color: $dark-bg-hover;
+    border-color: $dark-border-light;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.repoCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.repoCardIcon {
+  flex-shrink: 0;
+  color: $dark-text-secondary;
+}
+
+.repoCardName {
+  min-width: 0;
+  flex: 1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  @include truncate;
+}
+
+.repoCardMissing {
+  font-size: $font-size-xs;
+  color: $color-error;
+}
+
+.repoCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.repoCardRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.repoCardBranch {
+  min-width: 0;
+  font-size: $font-size-xs;
+  color: $dark-text-secondary;
+  @include truncate;
+}
+
+.repoCardSync {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  color: $dark-text-muted;
+}
+
+.repoCardDiff {
+  font-size: 0.7rem;
+  color: $dark-text-muted;
+}
+
+.additions {
+  color: $color-success;
+}
+
+.deletions {
+  color: $color-error;
+}
+
+.repoCardPr {
+  font-size: 0.7rem;
+  color: $color-info;
+  text-decoration: none;
+  min-width: 0;
+  @include truncate;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ===== 状況アップデート =====
+
+.updateList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.updateItem {
+  border: 1px solid $dark-border;
+  border-radius: $radius-sm;
+  background-color: $dark-bg-tertiary;
+  overflow: hidden;
+}
+
+.updateHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  border-bottom: 1px solid $dark-border;
+  background-color: $dark-bg-secondary;
+}
+
+.updateDate {
+  flex: 1;
+  font-size: 0.7rem;
+  color: $dark-text-secondary;
+}
+
+.updateBody {
+  padding: 0.6rem 0.7rem;
+  font-size: 0.82rem;
+}
+
+// ===== 共通アニメーション =====
+
+.spinIcon {
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

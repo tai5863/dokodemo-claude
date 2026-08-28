@@ -420,6 +420,49 @@ export interface UploadedFileInfo {
   description?: string;
 }
 
+// プロジェクトボード関連の型定義
+// 「Project = 複数リポジトリ + 外部リソースの束 + AI が生成する状況アップデート」
+export interface ProjectResource {
+  id: string;
+  label: string;
+  url: string;
+}
+
+// AI が MCP / ローカル情報を横断して生成した「今どうなってる」レポート 1 件
+export interface ProjectUpdateEntry {
+  id: string;
+  createdAt: number;
+  content: string; // Markdown
+}
+
+export interface Project {
+  id: string;
+  name: string;
+  overview: string; // Markdown
+  resources: ProjectResource[];
+  repositoryRids: string[]; // 紐づくリポジトリ（rid 参照。パス変更に強い）
+  updates: ProjectUpdateEntry[]; // 新しい順
+  createdAt: number;
+  updatedAt: number;
+}
+
+// プロジェクトに紐づくリポジトリの現在状態（ボード表示用スナップショット）
+export interface ProjectRepoStatus {
+  rid: string;
+  name: string;
+  path: string;
+  exists: boolean; // パスが実在するか（削除済みリポジトリ対策）
+  branch: string | null;
+  upstream: string | null;
+  ahead: number;
+  behind: number;
+  diffFileCount: number;
+  diffAdditions: number;
+  diffDeletions: number;
+  prInfo?: GitWorktreePrInfo; // 現在ブランチの PR（gh が使える場合のみ）
+  processStatus?: RepoProcessStatus;
+}
+
 export interface ServerToClientEvents {
   // IDマッピング関連イベント
   'id-mapping': (data: IdMappingData) => void;
@@ -882,6 +925,31 @@ export interface ServerToClientEvents {
   'push-subscribed': (data: { success: boolean }) => void;
   'push-unsubscribed': (data: { success: boolean }) => void;
   'push-test-sent': (data: { success: boolean; error?: string }) => void;
+
+  // プロジェクトボード関連イベント
+  'projects-list': (data: {
+    projects: Project[];
+    generatingProjectIds: string[]; // 状況アップデート生成中のプロジェクト
+  }) => void;
+  'project-saved': (data: {
+    success: boolean;
+    message: string;
+    project?: Project;
+  }) => void;
+  'project-deleted': (data: {
+    success: boolean;
+    message: string;
+    projectId: string;
+  }) => void;
+  'project-update-generation': (data: {
+    projectId: string;
+    status: 'started' | 'completed' | 'error';
+    message?: string;
+  }) => void;
+  'project-repo-status': (data: {
+    projectId: string;
+    repos: ProjectRepoStatus[];
+  }) => void;
 }
 
 export interface ClientToServerEvents {
@@ -1267,6 +1335,24 @@ export interface ClientToServerEvents {
   'subscribe-push': (data: { subscription: PushSubscriptionJSON }) => void;
   'unsubscribe-push': (data: { endpoint: string }) => void;
   'test-push-notification': (data?: { repositoryPath?: string }) => void;
+
+  // プロジェクトボード関連イベント
+  'list-projects': () => void;
+  'create-project': (data: { name: string }) => void;
+  'update-project': (data: {
+    projectId: string;
+    name?: string;
+    overview?: string;
+    resources?: ProjectResource[];
+    repositoryRids?: string[];
+  }) => void;
+  'delete-project': (data: { projectId: string }) => void;
+  'generate-project-update': (data: { projectId: string }) => void;
+  'delete-project-update': (data: {
+    projectId: string;
+    updateId: string;
+  }) => void;
+  'get-project-repo-status': (data: { projectId: string }) => void;
 }
 
 

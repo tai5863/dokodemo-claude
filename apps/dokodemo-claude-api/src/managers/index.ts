@@ -7,6 +7,7 @@ export { CustomAiButtonManager } from './custom-ai-button-manager.js';
 export { WorktreeSyncManager } from './worktree-sync-manager.js';
 export { WorktreeSortOrderManager } from './worktree-sort-order-manager.js';
 export { WorktreeMemoManager } from './worktree-memo-manager.js';
+export { ProjectManager } from './project-manager.js';
 export {
   PortDetector,
   type DetectedPort,

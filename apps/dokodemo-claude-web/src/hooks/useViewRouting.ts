@@ -27,6 +27,8 @@ export interface UseViewRoutingReturn {
   globalDashboardMode: boolean;
   openGlobalDashboard: () => void;
   closeGlobalDashboard: () => void;
+  projectBoardMode: boolean;
+  setProjectBoardMode: (next: boolean) => void;
 }
 
 /**
@@ -66,6 +68,12 @@ export function useViewRouting(
     () => initialViewFromUrl === 'global'
   );
 
+  // プロジェクトボード（リポジトリ非依存のグローバルビュー）の表示状態
+  // 設定と同じく永続化はせず URL（?view=projects）でのみ管理する
+  const [projectBoardMode, setProjectBoardModeState] = useState<boolean>(
+    () => initialViewFromUrl === 'projects'
+  );
+
   // currentRepoの参照
   const currentRepoRef = useRef(repository.currentRepo);
   useEffect(() => {
@@ -96,11 +104,19 @@ export function useViewRouting(
 
       if (viewFromUrl === 'global') {
         setGlobalDashboardMode(true);
+        setProjectBoardModeState(false);
         return;
       }
 
-      // global 以外へ遷移する場合はグローバルダッシュボードを閉じる
+      if (viewFromUrl === 'projects') {
+        setProjectBoardModeState(true);
+        setGlobalDashboardMode(false);
+        return;
+      }
+
+      // global / projects 以外へ遷移する場合はグローバルビューを閉じる
       setGlobalDashboardMode(false);
+      setProjectBoardModeState(false);
 
       if (viewFromUrl === 'graph') {
         setDashboardMode(false);
@@ -171,6 +187,18 @@ export function useViewRouting(
     window.history.pushState({}, '', url.toString());
   }, []);
 
+  // プロジェクトボードの表示切替（URL に ?view=projects を積む / 外す）
+  const setProjectBoardMode = useCallback((next: boolean) => {
+    setProjectBoardModeState(next);
+    const url = new URL(window.location.href);
+    if (next) {
+      url.searchParams.set('view', 'projects');
+    } else if (url.searchParams.get('view') === 'projects') {
+      url.searchParams.delete('view');
+    }
+    window.history.pushState({}, '', url.toString());
+  }, []);
+
   // 設定ページを開く（URL に ?view=settings を積む）
   const openSettings = useCallback(() => {
     setSettingsMode(true);
@@ -184,13 +212,15 @@ export function useViewRouting(
   const closeSettings = useCallback(() => {
     setSettingsMode(false);
     const url = new URL(window.location.href);
-    if (dashboardMode) {
+    if (projectBoardMode) {
+      url.searchParams.set('view', 'projects');
+    } else if (dashboardMode) {
       url.searchParams.set('view', 'dashboard');
     } else if (url.searchParams.get('view') === 'settings') {
       url.searchParams.delete('view');
     }
     window.history.pushState({}, '', url.toString());
-  }, [dashboardMode]);
+  }, [dashboardMode, projectBoardMode]);
 
   // グローバルダッシュボードを開く（URL に ?view=global を積む）
   const openGlobalDashboard = useCallback(() => {
@@ -222,5 +252,7 @@ export function useViewRouting(
     globalDashboardMode,
     openGlobalDashboard,
     closeGlobalDashboard,
+    projectBoardMode,
+    setProjectBoardMode,
   };
 }

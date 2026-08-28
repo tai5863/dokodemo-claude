@@ -39,6 +39,7 @@ import {
   DashboardView,
   SettingsView,
   GlobalDashboardView,
+  ProjectBoardView,
 } from './views';
 
 import ProjectSwitcherModal from './components/ProjectSwitcherModal';
@@ -163,6 +164,8 @@ function App() {
     globalDashboardMode,
     openGlobalDashboard,
     closeGlobalDashboard,
+    projectBoardMode,
+    setProjectBoardMode,
   } = useViewRouting({
     initialRepo,
     initialViewFromUrl,
@@ -251,6 +254,7 @@ function App() {
         gitGraph,
         dashboardMode,
         setDashboardMode: setDashboardModeAndPersist,
+        openProjectBoard: () => setProjectBoardMode(true),
         openFileViewer: () => {
           const url = new URL(window.location.href);
           url.searchParams.set('view', 'files');
@@ -264,6 +268,7 @@ function App() {
       dashboardMode,
       setDashboardModeAndPersist,
       openGlobalDashboard,
+      setProjectBoardMode,
     ]
   );
 
@@ -318,6 +323,25 @@ function App() {
     );
   }
 
+  // プロジェクトボード（リポジトリ非依存のグローバルビュー）
+  if (projectBoardMode) {
+    return (
+      <>
+      <ProjectBoardView
+        socket={socket as Socket<ServerToClientEvents, ClientToServerEvents>}
+        isConnected={isConnected}
+        repositories={repository.repositories}
+        onBack={() => setProjectBoardMode(false)}
+        onOpenRepository={(path) => {
+          setProjectBoardMode(false);
+          switchRepositoryFromList(path);
+        }}
+      />
+      {overlays}
+      </>
+    );
+  }
+
   // リポジトリが選択されていない場合はホーム画面
   if (!repository.currentRepo) {
     return (
@@ -337,6 +361,7 @@ function App() {
         selfUpdateAvailable={repository.selfUpdateAvailable}
         onOpenSettings={openSettings}
         onOpenGlobalDashboard={openGlobalDashboard}
+        onOpenProjectBoard={() => setProjectBoardMode(true)}
         isSwitchingRepo={repository.isSwitchingRepo}
         showStopProcessConfirm={repository.showStopProcessConfirm}
         stoppingProcesses={repository.stoppingProcesses}
@@ -395,6 +420,7 @@ function App() {
         repositories={repository.repositories}
         repoProcessStatuses={repository.repoProcessStatuses}
         onOpenSettings={openSettings}
+        onOpenProjectBoard={() => setProjectBoardMode(true)}
         onPasteFile={fileManager.uploadFile}
         isUploadingFile={fileManager.isUploadingFile}
         uploadProgress={fileManager.uploadProgress}
@@ -580,6 +606,7 @@ function App() {
       onOpenBlockedUrl={editorLauncher.openBlockedUrl}
       // 設定関連
       onOpenSettings={openSettings}
+      onOpenProjectBoard={() => setProjectBoardMode(true)}
       sendSettings={appSettings.sendSettings}
       onSendSettingsChange={appSettings.setSendSettings}
       // リポジトリ操作

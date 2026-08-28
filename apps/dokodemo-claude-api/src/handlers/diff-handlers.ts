@@ -12,6 +12,7 @@ import { cleanChildEnv } from '../utils/clean-env.js';
  * Git diffサマリーを取得
  * git diff --name-status と git diff --numstat を組み合わせて使用
  * また git status --porcelain でuntrackedファイルも取得
+ * （プロジェクトボードのリポジトリ状態集約からも利用するため export）
  */
 export async function getGitDiffSummary(
   repoPath: string
