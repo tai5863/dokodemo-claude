@@ -116,6 +116,25 @@ export class CustomAiButtonError extends AppError {
 }
 
 /**
+ * プロジェクトボード関連エラー
+ */
+export class ProjectError extends AppError {
+  readonly code = 'PROJECT_ERROR';
+
+  static notFound(id: string): ProjectError {
+    return new ProjectError(`プロジェクトが見つかりません: ${id}`);
+  }
+
+  static invalidInput(reason: string): ProjectError {
+    return new ProjectError(`入力が不正です: ${reason}`);
+  }
+
+  static persistFailed(cause?: unknown): ProjectError {
+    return new ProjectError(`プロジェクトの永続化に失敗しました`, cause);
+  }
+}
+
+/**
  * PromptQueue関連エラー
  */
 export class QueueError extends AppError {

@@ -1,6 +1,7 @@
 import { useState, type RefObject } from 'react';
 import {
   ChevronDown,
+  ClipboardList,
   ExternalLink,
   FolderOpen,
   GitFork,
@@ -25,6 +26,7 @@ interface RepoHeaderProps {
   onOpenGraphView: () => void;
   onOpenGlobalDashboard: () => void;
   onOpenSettings: () => void;
+  onOpenProjectBoard?: () => void;
   startingCodeServer: boolean;
 
   // エディタ起動
@@ -72,6 +74,7 @@ export function RepoHeader({
   onOpenGraphView,
   onOpenGlobalDashboard,
   onOpenSettings,
+  onOpenProjectBoard,
   startingCodeServer,
   isLocalhost,
   availableEditors,
@@ -294,6 +297,16 @@ export function RepoHeader({
                 </div>
               )}
             </div>
+
+            {onOpenProjectBoard && (
+              <button
+                onClick={onOpenProjectBoard}
+                className="btn-icon"
+                title="プロジェクトボード"
+              >
+                <ClipboardList size={16} aria-hidden />
+              </button>
+            )}
 
             <button onClick={onOpenSettings} className="btn-icon" title="設定">
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">

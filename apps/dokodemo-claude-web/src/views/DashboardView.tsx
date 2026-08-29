@@ -51,6 +51,7 @@ interface DashboardViewProps {
   repositories: GitRepository[];
   repoProcessStatuses: RepoProcessStatus[];
   onOpenSettings: () => void;
+  onOpenProjectBoard?: () => void;
   onPasteFile?: (file: File) => Promise<string | undefined>;
   isUploadingFile: boolean;
   uploadProgress?: number | null;
@@ -178,6 +179,7 @@ export function DashboardView({
   repositories,
   repoProcessStatuses,
   onOpenSettings,
+  onOpenProjectBoard,
   onPasteFile,
   isUploadingFile,
   uploadProgress,
@@ -476,6 +478,7 @@ export function DashboardView({
         onOpenGraphView={onOpenGraphView}
         onOpenGlobalDashboard={onOpenGlobalDashboard}
         onOpenSettings={onOpenSettings}
+        onOpenProjectBoard={onOpenProjectBoard}
         startingCodeServer={startingCodeServer}
         isLocalhost={isLocalhost}
         availableEditors={availableEditors}

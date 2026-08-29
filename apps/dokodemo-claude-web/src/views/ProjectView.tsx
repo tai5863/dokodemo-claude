@@ -264,6 +264,7 @@ interface ProjectViewProps {
 
   // 設定関連
   onOpenSettings: () => void;
+  onOpenProjectBoard?: () => void;
   sendSettings: CommandSendSettings;
   onSendSettingsChange: React.Dispatch<React.SetStateAction<CommandSendSettings>>;
 
@@ -444,6 +445,7 @@ export function ProjectView({
   setShowPopupBlockedModal,
   onOpenBlockedUrl,
   onOpenSettings,
+  onOpenProjectBoard,
   sendSettings,
   onSendSettingsChange,
   showDeleteConfirm,
@@ -594,6 +596,7 @@ export function ProjectView({
         onOpenGraphView={onOpenGraphView}
         onOpenGlobalDashboard={onOpenGlobalDashboard}
         onOpenSettings={onOpenSettings}
+        onOpenProjectBoard={onOpenProjectBoard}
         startingCodeServer={startingCodeServer}
         isLocalhost={isLocalhost}
         availableEditors={availableEditors}

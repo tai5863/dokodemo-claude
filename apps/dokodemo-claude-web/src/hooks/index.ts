@@ -63,6 +63,9 @@ export type { UseWorktreeDashboardReturn } from './useWorktreeDashboard';
 export { useGlobalDashboard } from './useGlobalDashboard';
 export type { UseGlobalDashboardReturn } from './useGlobalDashboard';
 
+export { useProjects } from './useProjects';
+export type { UseProjectsReturn, ProjectPatch } from './useProjects';
+
 export { useNpmScripts } from './useNpmScripts';
 export type { UseNpmScriptsReturn } from './useNpmScripts';
 

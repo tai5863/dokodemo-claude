@@ -4,25 +4,36 @@ import {
   LayoutList,
   LayoutDashboard,
   Radar,
+  ClipboardList,
 } from 'lucide-react';
 import type { CommandProvider, CommandPaletteCommand } from './types';
 
 // ビュー遷移コマンド。provider 複数登録の実証も兼ねる。
 export const viewCommands: CommandProvider = (ctx) => {
-  // 全体ダッシュボードはリポジトリ非依存なので常に出す
-  const globalCmd: CommandPaletteCommand = {
-    id: 'view.global-dashboard',
-    label: 'View: Global Dashboard',
-    description: '全リポジトリ横断のダッシュボードを表示',
-    category: 'View',
-    icon: <Radar size={14} />,
-    run: () => ctx.openGlobalDashboard(),
-  };
+  // 全体ダッシュボード・プロジェクトボードはリポジトリ非依存なので常に出す
+  const globalCmds: CommandPaletteCommand[] = [
+    {
+      id: 'view.global-dashboard',
+      label: 'View: Global Dashboard',
+      description: '全リポジトリ横断のダッシュボードを表示',
+      category: 'View',
+      icon: <Radar size={14} />,
+      run: () => ctx.openGlobalDashboard(),
+    },
+    {
+      id: 'view.projectBoard',
+      label: 'View: Project Board',
+      description: 'プロジェクトボードを表示',
+      category: 'View',
+      icon: <ClipboardList size={14} />,
+      run: () => ctx.openProjectBoard(),
+    },
+  ];
 
-  if (!ctx.currentRepo) return [globalCmd];
+  if (!ctx.currentRepo) return globalCmds;
 
   const cmds: CommandPaletteCommand[] = [
-    globalCmd,
+    ...globalCmds,
     {
       id: 'view.graph',
       label: 'View: Git Graph',

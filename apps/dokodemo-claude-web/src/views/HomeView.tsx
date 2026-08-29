@@ -1,4 +1,4 @@
-import { Radar } from 'lucide-react';
+import { Radar, ClipboardList } from 'lucide-react';
 import type { GitRepository, RepoProcessStatus } from '../types';
 import { repositoryIdMap } from '../utils/repository-id-map';
 
@@ -31,6 +31,9 @@ interface HomeViewProps {
   // 全体ダッシュボードへの遷移
   onOpenGlobalDashboard: () => void;
 
+  // プロジェクトボードへの遷移
+  onOpenProjectBoard: () => void;
+
   // ローディング状態
   isSwitchingRepo: boolean;
 
@@ -58,6 +61,7 @@ export function HomeView({
   selfUpdateAvailable,
   onOpenSettings,
   onOpenGlobalDashboard,
+  onOpenProjectBoard,
   isSwitchingRepo,
   showStopProcessConfirm,
   stoppingProcesses,
@@ -120,6 +124,14 @@ export function HomeView({
                   title="全体ダッシュボード"
                 >
                   <Radar className={s.iconSettings} />
+                </button>
+                {/* プロジェクトボードボタン */}
+                <button
+                  onClick={onOpenProjectBoard}
+                  className={s.iconButton}
+                  title="プロジェクトボード"
+                >
+                  <ClipboardList className={s.iconSettings} aria-hidden />
                 </button>
                 {/* 設定ボタン */}
                 <button

@@ -25,6 +25,7 @@ import {
   WorktreeSyncManager,
   WorktreeSortOrderManager,
   WorktreeMemoManager,
+  ProjectManager,
   AISessionManager,
   PortDetector,
   type ActiveAiSession,
@@ -56,6 +57,7 @@ export class ProcessManager extends EventEmitter {
   public readonly worktreeSyncManager: WorktreeSyncManager;
   public readonly worktreeSortOrderManager: WorktreeSortOrderManager;
   public readonly worktreeMemoManager: WorktreeMemoManager;
+  public readonly projectManager: ProjectManager;
 
   public readonly portDetector: PortDetector;
 
@@ -156,6 +158,9 @@ export class ProcessManager extends EventEmitter {
 
     // WorktreeMemoManager: ワークツリーごとのメモを保持
     this.worktreeMemoManager = new WorktreeMemoManager(this.persistenceService);
+
+    // ProjectManager: プロジェクトボード（リポジトリ横断の情報集約）を保持
+    this.projectManager = new ProjectManager(this.persistenceService);
 
     // PromptQueueManager: プライマリインスタンスのセッションを返すアダプター
     this.promptQueueManager = new PromptQueueManager(this.persistenceService, {
@@ -368,6 +373,7 @@ export class ProcessManager extends EventEmitter {
     await this.worktreeSyncManager.initialize();
     await this.worktreeSortOrderManager.initialize();
     await this.worktreeMemoManager.initialize();
+    await this.projectManager.initialize();
 
     this.startProcessMonitoring();
     this.portDetector.start();
